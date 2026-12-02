@@ -344,7 +344,7 @@
       <p>Target Exam Quota: 40+ MCQs • 15 Short Qs • 12 Long Qs</p>
 
       <div class="ai-search-box">
-        <input type="text" id="aiTopicInput" class="ai-input" placeholder="Enter Subject or Topic (e.g., STA301 Midterm, CS201, MGT602)..." />
+        <input type="text" id="aiTopicInput" class="ai-input" placeholder="Enter Subject or Topic (e.g., CS525, STA301, CS201)..." />
         <button class="ai-btn" id="generateBtn" onclick="generateSubjectWithAI()">✨ Generate 40 MCQs + 15 Short + 12 Long</button>
       </div>
     </div>
@@ -381,9 +381,6 @@
   </div>
 
   <script>
-    // ==========================================
-    // DEFAULT STARTER DATA (EXPANDABLE VIA AI)
-    // ==========================================
     let LECTURES_DATA = [
       {
         id: 1,
@@ -414,37 +411,6 @@
           { q: "Explain the four scales of measurement (Nominal, Ordinal, Interval, Ratio) with two examples each.", a: "1. Nominal: Labels/categories without order (Gender, Blood group).\n2. Ordinal: Ordered categories without equal differences (Grades A/B/C, Satisfaction level).\n3. Interval: Equal numerical intervals with arbitrary zero (Celsius temperature, IQ score).\n4. Ratio: Equal intervals with true zero allowing meaningful ratios (Weight, Income)." },
           { q: "Compare Population vs Sample and Census vs Sample Survey, highlighting advantages of sampling.", a: "Population includes every unit of interest, while a sample is a representative subset. A census examines the whole population, whereas a sample survey examines only the sample. Sampling saves time, reduces cost, allows destructive testing, and often yields higher accuracy." },
           { q: "Classify variables into Qualitative and Quantitative (Discrete & Continuous) with detailed examples.", a: "Qualitative variables represent attributes (eye color, marital status). Quantitative variables represent numbers: Discrete variables are countable integers (number of cars, exam errors), while Continuous variables are measured on a continuum (time, distance, temperature)." }
-        ]
-      },
-      {
-        id: 2,
-        title: "Lecture 2",
-        topic: "Frequency Distributions & Central Tendency",
-        shortLecture: "Grouped frequency distributions summarize large data into intervals. Mean, Median, and Mode measure the center.",
-        notes: "• Relative Frequency = f / n\n• Sum of Relative Frequencies = 1\n• Midpoint = (Lower + Upper) / 2\n• Median resists extreme outliers",
-        mcqs: [
-          { q: "If class limits are 20 and 30, the class midpoint is:", options: ["20", "25", "30", "50"], answer: 1, concept: "Average of lower and upper class limits.", stepByStep: "(20 + 30) / 2 = 25.", urdu: "(20 + 30) / 2 = 25." },
-          { q: "Sum of relative frequencies across all classes equals:", options: ["0", "0.5", "1", "n"], answer: 2, concept: "Σ(f/n) = n/n = 1.", stepByStep: "Total relative frequency = 1.", urdu: "Relative frequencies ka sum hamesha 1 hota hai." },
-          { q: "Which average is least affected by extreme outliers?", options: ["Arithmetic Mean", "Median", "Midrange", "Range"], answer: 1, concept: "Median depends on middle position.", stepByStep: "Sort → Middle value.", urdu: "Extreme values se Median sab se kam mutasir hota hai." },
-          { q: "In a symmetric unimodal distribution, Mean, Median, Mode are:", options: ["Different", "Equal", "Zero", "Negative"], answer: 1, concept: "Symmetry aligns all three centers.", stepByStep: "Mean = Median = Mode.", urdu: "Symmetric distribution mein Mean, Median aur Mode barabar hote hain." },
-          { q: "If class boundaries are 10.5 and 20.5, class width is:", options: ["5", "10", "15", "31"], answer: 1, concept: "Upper boundary minus lower boundary.", stepByStep: "20.5 - 10.5 = 10.", urdu: "Class width = 20.5 - 10.5 = 10." },
-          { q: "Which measure works for nominal data?", options: ["Mean", "Median", "Mode", "None"], answer: 2, concept: "Mode finds most frequent category.", stepByStep: "Most frequent = Mode.", urdu: "Nominal data ke liye Mode istemal hota hai." },
-          { q: "The sum of deviations of observations from their arithmetic mean is always:", options: ["1", "0", "n", "Minimum"], answer: 1, concept: "Σ(x - x̄) = 0 is a fundamental property of the mean.", stepByStep: "Positive and negative deviations cancel out to 0.", urdu: "Mean se tamam values ke deviations ka majmua hamesha 0 hota hai." },
-          { q: "For positively skewed data, the relationship between Mean, Median, and Mode is:", options: ["Mean < Median < Mode", "Mean > Median > Mode", "Mean = Median = Mode", "Mode > Mean > Median"], answer: 1, concept: "Right tail pulls Mean highest, followed by Median, then Mode.", stepByStep: "Right-skewed → Mean > Median > Mode.", urdu: "Positively skewed data mein Mean sab se bara hota hai: Mean > Median > Mode." },
-          { q: "The 50th percentile of a dataset is always equal to the:", options: ["Mean", "Mode", "Median", "Variance"], answer: 2, concept: "50% of values lie below the median.", stepByStep: "P50 = Q2 = Median.", urdu: "50th percentile hamesha Median ke barabar hota hai." },
-          { q: "Cumulative frequency of the last class in a frequency distribution equals:", options: ["1", "0", "Total number of observations (n)", "Class width"], answer: 2, concept: "Running total reaches the total sample/population size n.", stepByStep: "Last cumulative frequency = Σf = n.", urdu: "Aakhri class ki cumulative frequency total observations (n) ke barabar hoti hai." }
-        ],
-        shortQs: [
-          { q: "When is Median preferred over Arithmetic Mean?", a: "When data has extreme outliers or strong skewness (e.g., income data)." },
-          { q: "Define class midpoint and class width.", a: "Midpoint = (Lower Limit + Upper Limit)/2; Class width = Upper Boundary - Lower Boundary." },
-          { q: "State two mathematical properties of the Arithmetic Mean.", a: "1) Sum of deviations from the mean is zero: Σ(x - x̄) = 0.\n2) Sum of squared deviations from the mean is minimum." },
-          { q: "Define Mode and state when a distribution is bimodal.", a: "Mode is the most frequently occurring value. A distribution is bimodal if two values occur with the highest equal frequency." },
-          { q: "What is cumulative frequency and how is it calculated?", a: "Cumulative frequency is the sum of frequencies of a class and all preceding classes." }
-        ],
-        longQs: [
-          { q: "Write step-by-step rules to construct a grouped frequency distribution with an example.", a: "1. Find Range = Max - Min.\n2. Choose number of classes k (typically 5–15).\n3. Compute Class Width h ≈ Range / k.\n4. Set non-overlapping class limits and boundaries.\n5. Tally values and record frequencies, relative frequencies, and cumulative frequencies." },
-          { q: "Compare Arithmetic Mean, Median, and Mode in terms of definition, merits, demerits, and suitability.", a: "Mean uses every observation and is algebraically tractable, but sensitive to outliers. Median is positional and resistant to outliers, ideal for skewed data, though ignores exact magnitudes. Mode is easiest to spot and works for qualitative data, but may not exist or be unique." },
-          { q: "Explain symmetrical, positively skewed, and negatively skewed distributions showing the positions of Mean, Median, and Mode.", a: "In a symmetrical distribution, Mean = Median = Mode. In a positively (right) skewed distribution, the long right tail pulls the Mean above the Median, giving Mean > Median > Mode. In a negatively (left) skewed distribution, the long left tail pulls the Mean down, giving Mean < Median < Mode." }
         ]
       }
     ];
@@ -536,28 +502,86 @@
     }
     function closeDrawer() { document.getElementById("smartDrawer").classList.add("hidden"); }
 
+    function extractJsonSafe(rawText) {
+      const cleaned = rawText.replace(/```json|```/gi, "").trim();
+      const firstObj = cleaned.indexOf("{");
+      const firstArr = cleaned.indexOf("[");
+      const start = (firstObj !== -1 && (firstArr === -1 || firstObj < firstArr)) ? firstObj : firstArr;
+      const lastObj = cleaned.lastIndexOf("}");
+      const lastArr = cleaned.lastIndexOf("]");
+      const end = Math.max(lastObj, lastArr);
+      if (start === -1 || end === -1) throw new Error("AI response did not return valid JSON.");
+      return JSON.parse(cleaned.slice(start, end + 1));
+    }
+
+    function hasPlaceholderQuestions(lectures) {
+      return lectures.some(l =>
+        (l.mcqs || []).some(m =>
+          !m.q ||
+          /exam mcq\??/i.test(m.q.trim()) ||
+          (Array.isArray(m.options) && m.options.length === 4 &&
+           m.options[0]?.trim() === "A" && m.options[1]?.trim() === "B" &&
+           m.options[2]?.trim() === "C" && m.options[3]?.trim() === "D")
+        )
+      );
+    }
+
     // ==========================================
-    // FULL EXAM QUOTA GENERATOR (40 MCQs, 15 Short, 12 Long)
+    // REAL EXAM GENERATOR (40 MCQs, 15 Short, 12 Long)
     // ==========================================
     async function generateSubjectWithAI() {
       const topic = document.getElementById("aiTopicInput").value.trim();
       const apiKey = localStorage.getItem("geminiApiKey");
       if (!topic || !apiKey) return alert("Topic aur AI Key dono zaroori hain.");
       const btn = document.getElementById("generateBtn");
-      btn.textContent = "⏳ Generating 40 MCQs + 15 Short + 12 Long...";
+      btn.textContent = "⏳ Generating Real 40 MCQs + 15 Short + 12 Long...";
       btn.disabled = true;
 
-      const prompt = `Create a complete university exam preparation pack for "${topic}".
-      Exact target totals across 4 lectures/modules:
-      - Total 40 MCQs (10 MCQs per lecture)
-      - Total 15 Short Questions (3–4 per lecture)
-      - Total 12 Long Questions (3 per lecture)
-      Return ONLY valid JSON (no markdown):
-      {"subjectTitle":"${topic.toUpperCase()}","lectures":[{"id":1,"title":"Module 1","topic":"Core Concepts","shortLecture":"Summary","notes":"• Point 1\\n• Point 2","mcqs":[{"q":"Exam MCQ?","options":["A","B","C","D"],"answer":0,"concept":"Why","stepByStep":"Steps","urdu":"Urdu note"}],"shortQs":[{"q":"Short Q?","a":"Concise exam answer"}],"longQs":[{"q":"Long Q?","a":"Detailed structured answer"}]}]}`;
+      const prompt = `You are a university exam question writer for "${topic}".
+Write REAL, substantive academic exam questions specific to "${topic}".
+STRICT RULES:
+- NEVER write placeholder text like "Exam MCQ?" or single-letter options ["A","B","C","D"].
+- Every MCQ must have a real technical/subject question, 4 full descriptive answer choices, correct index (0-3), concept explanation, step-by-step reasoning, and Roman Urdu note.
+- Across 4 modules/lectures, generate:
+  * 40 total MCQs (10 per module)
+  * 15 total Short Questions (4, 4, 4, 3 across the 4 modules) with real answers
+  * 12 total Long Questions (3 per module) with structured answers
+
+Return ONLY valid JSON:
+{
+  "subjectTitle": "${topic.toUpperCase()}",
+  "lectures": [
+    {
+      "id": 1,
+      "title": "Module 1",
+      "topic": "Specific topic name from ${topic}",
+      "shortLecture": "Clear summary of this module",
+      "notes": "• Key point 1\\n• Key point 2",
+      "mcqs": [
+        {
+          "q": "Write a full subject question here?",
+          "options": ["Full option 1", "Full option 2", "Full option 3", "Full option 4"],
+          "answer": 0,
+          "concept": "Clear explanation of the right answer",
+          "stepByStep": "Step-by-step reasoning",
+          "urdu": "Roman Urdu explanation"
+        }
+      ],
+      "shortQs": [{"q": "Real short exam question?", "a": "Concise accurate answer"}],
+      "longQs": [{"q": "Real long exam question?", "a": "Detailed structured answer"}]
+    }
+  ]
+}`;
 
       try {
         const raw = await callGeminiText(apiKey, prompt);
-        const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+        const parsed = extractJsonSafe(raw);
+        if (!Array.isArray(parsed.lectures) || parsed.lectures.length === 0) {
+          throw new Error("No lectures generated.");
+        }
+        if (hasPlaceholderQuestions(parsed.lectures)) {
+          throw new Error("AI returned placeholder text ('Exam MCQ?'). Please click Generate once more.");
+        }
         document.getElementById("subjectTitle").textContent = parsed.subjectTitle || topic.toUpperCase();
         LECTURES_DATA = parsed.lectures;
         goHome();
@@ -579,17 +603,20 @@
 
       let prompt = "";
       if (kind === "mcqs") {
-        prompt = `Generate ${count} exam-important MCQs for "${subject}" - "${lecInfo}". Return ONLY valid JSON array: [{"q":"Question?","options":["A","B","C","D"],"answer":0,"concept":"Why","stepByStep":"Steps","urdu":"Urdu note"}]`;
+        prompt = `Write ${count} REAL subject-specific MCQs for "${subject}" (${lecInfo}). Never use "Exam MCQ?" or ["A","B","C","D"]. Return ONLY a JSON array:
+[{"q":"Real question?","options":["Choice 1","Choice 2","Choice 3","Choice 4"],"answer":0,"concept":"Explanation","stepByStep":"Steps","urdu":"Roman Urdu note"}]`;
       } else if (kind === "short") {
-        prompt = `Generate ${count} exam-important Short Questions with concise answers for "${subject}" - "${lecInfo}". Return ONLY valid JSON array: [{"q":"Short question?","a":"Concise answer."}]`;
+        prompt = `Write ${count} REAL short exam questions with concise answers for "${subject}" (${lecInfo}). Return ONLY a JSON array:
+[{"q":"Real short question?","a":"Concise answer."}]`;
       } else {
-        prompt = `Generate ${count} exam-important Long Questions with detailed structured answers for "${subject}" - "${lecInfo}". Return ONLY valid JSON array: [{"q":"Long question?","a":"Detailed answer."}]`;
+        prompt = `Write ${count} REAL long exam questions with detailed answers for "${subject}" (${lecInfo}). Return ONLY a JSON array:
+[{"q":"Real long question?","a":"Detailed answer."}]`;
       }
 
-      showDrawer(`⏳ Generating +${count} ${kind.toUpperCase()}...`, "Please wait...");
+      showDrawer(`⏳ Generating +${count} Real ${kind.toUpperCase()}...`, "Please wait...");
       try {
         const raw = await callGeminiText(apiKey, prompt);
-        const more = JSON.parse(raw.replace(/```json|```/g, "").trim());
+        const more = extractJsonSafe(raw);
         if (kind === "mcqs") activeLecture.mcqs.push(...more);
         else if (kind === "short") activeLecture.shortQs.push(...more);
         else activeLecture.longQs.push(...more);
