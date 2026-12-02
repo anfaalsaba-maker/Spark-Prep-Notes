@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Notes Hub — Smart AI Edition</title>
+  <title>Spark Prep Notes — 40 MCQs • 15 Short • 12 Long</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -11,21 +11,18 @@
       --text: #0f172a;
       --muted: #64748b;
       --primary: #1d4ed8;
-      --primary-dark: #0f172a;
       --primary-soft: #eff6ff;
       --border: #e2e8f0;
       --success-bg: #dcfce7;
       --success-text: #166534;
       --danger-bg: #fee2e2;
       --danger-text: #991b1b;
-      --accent: #f59e0b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 16px; }
     .container { max-width: 1120px; margin: 0 auto; }
 
-    /* TOP SMART STUDY TOOLBAR (Screenshot Inspired) */
     .smart-toolbar {
       background: #0f172a;
       color: #fff;
@@ -39,12 +36,7 @@
       margin-bottom: 14px;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
     }
-    .tool-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .tool-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .tool-btn {
       background: rgba(255, 255, 255, 0.1);
       color: #f8fafc;
@@ -54,13 +46,11 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s ease;
     }
     .tool-btn:hover { background: rgba(255, 255, 255, 0.2); }
     .tool-btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
     .tool-btn.highlight { background: #eab308; color: #0f172a; border-color: #eab308; }
 
-    /* HERO + AI SEARCH BAR */
     .hero {
       background: linear-gradient(135deg, #0f172a, #1e3a8a);
       color: #fff;
@@ -68,7 +58,6 @@
       border-radius: 18px;
       text-align: center;
       margin-bottom: 16px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
     }
     .hero .badge {
       display: inline-block;
@@ -107,9 +96,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .ai-btn:hover { background: #7dd3fc; }
 
-    /* API KEY PANEL */
     .api-bar {
       background: #fff;
       border: 1px solid var(--border);
@@ -130,7 +117,6 @@
       border-radius: 8px;
     }
 
-    /* SMART TOOL DRAWER */
     .drawer-box {
       background: #ffffff;
       border: 1px solid #bfdbfe;
@@ -148,14 +134,8 @@
       font-weight: 700;
       color: var(--primary);
     }
-    .drawer-content {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: #1e293b;
-      white-space: pre-line;
-    }
+    .drawer-content { font-size: 14.5px; line-height: 1.65; color: #1e293b; white-space: pre-line; }
 
-    /* TOP TABS */
     .top-tabs, .sub-tabs {
       display: flex;
       gap: 10px;
@@ -172,13 +152,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* LECTURE GRID */
     .section-label { font-size: 14px; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
     .lecture-grid {
       display: grid;
@@ -210,13 +185,11 @@
     .lecture-title { font-weight: 700; font-size: 16px; }
     .lecture-meta { font-size: 12.5px; color: var(--muted); }
 
-    /* WORKSPACE */
     .workspace {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
     .workspace-header {
       display: flex;
@@ -236,24 +209,32 @@
       font-weight: 600;
       cursor: pointer;
     }
+
+    .mcq-item-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #fcfdff;
+    }
     .q-header-row {
       display: flex;
       justify-content: space-between;
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: 600;
     }
-    .question-text { font-size: 18px; font-weight: 700; margin-bottom: 16px; line-height: 1.45; }
-    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .question-text { font-size: 17px; font-weight: 700; margin-bottom: 14px; line-height: 1.45; }
+    .options-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
     .option-btn {
       width: 100%;
       text-align: left;
-      padding: 13px 16px;
-      border-radius: 12px;
+      padding: 12px 15px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
-      font-size: 15px;
+      font-size: 14.5px;
       cursor: pointer;
     }
     .option-btn:hover { background: #f8fafc; border-color: #94a3b8; }
@@ -264,29 +245,31 @@
       display: none;
       background: var(--primary-soft);
       border-left: 4px solid var(--primary);
-      padding: 14px 16px;
-      border-radius: 10px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.5;
     }
     .concept-box.show { display: block; }
 
-    .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .btn {
-      padding: 9px 15px;
-      border-radius: 10px;
+      padding: 8px 14px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: #fff;
       font-weight: 600;
       cursor: pointer;
     }
     .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-ai-more { background: #0f172a; color: #38bdf8; border-color: #0f172a; }
 
-    .jump-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .jump-list { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .jump-btn {
-      width: 35px;
+      min-width: 35px;
       height: 35px;
+      padding: 0 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #fff;
@@ -320,7 +303,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- SCREENSHOT-STYLE TOP SMART TOOLBAR -->
     <div class="smart-toolbar">
       <div class="tool-group">
         <button class="tool-btn" onclick="runSmartTool('concept')">💡 Concept</button>
@@ -338,59 +320,55 @@
       </div>
     </div>
 
-    <!-- OPTIONAL GEMINI API KEY BAR -->
     <div id="apiBar" class="api-bar hidden">
       <strong>Gemini API Key:</strong>
-      <input type="password" id="apiKeyInput" placeholder="Paste your Google AI Studio API Key (saved locally in browser)..." />
+      <input type="password" id="apiKeyInput" placeholder="Paste Google AI Studio API Key..." />
       <button class="btn btn-primary" onclick="saveApiKey()">Save Key</button>
     </div>
 
-    <!-- SMART OUTPUT DRAWER (Concept / Step-by-step / Urdu / Notes / Lecture / Ask) -->
     <div id="smartDrawer" class="drawer-box hidden">
       <div class="drawer-header">
         <span id="drawerTitle">Smart Assistant</span>
         <button class="btn" style="padding:4px 10px;" onclick="closeDrawer()">✕ Close</button>
       </div>
       <div id="askInputRow" class="hidden" style="margin-bottom:10px; display:flex; gap:8px;">
-        <input type="text" id="customAskInput" class="ai-input" style="border:1px solid #cbd5e1;" placeholder="Apna sawaal likhein (e.g., Mean aur Median ka farq samjha dein)..." />
+        <input type="text" id="customAskInput" class="ai-input" style="border:1px solid #cbd5e1;" placeholder="Apna sawaal likhein..." />
         <button class="btn btn-primary" onclick="submitCustomAsk()">Ask AI</button>
       </div>
       <div id="drawerContent" class="drawer-content"></div>
     </div>
 
-    <!-- HERO + AI SUBJECT SEARCH -->
     <div class="hero">
-      <div class="badge" id="subjectBadge">VIRTUAL UNIVERSITY • SMART NOTES HUB</div>
+      <div class="badge">VIRTUAL UNIVERSITY • COMPLETE EXAM BANK</div>
       <h1 id="subjectTitle">STA301 — Statistics and Probability</h1>
-      <p id="subjectSubtitle">Search any subject/topic for instant MCQs, Short Qs, Long Qs & Smart Notes</p>
+      <p>Target Exam Quota: 40+ MCQs • 15 Short Qs • 12 Long Qs</p>
 
       <div class="ai-search-box">
-        <input type="text" id="aiTopicInput" class="ai-input" placeholder="Enter Subject or Topic (e.g., STA301 Probability, CS201 Arrays, MGT602)..." />
-        <button class="ai-btn" id="generateBtn" onclick="generateSubjectWithAI()">✨ Generate with AI</button>
+        <input type="text" id="aiTopicInput" class="ai-input" placeholder="Enter Subject or Topic (e.g., STA301 Midterm, CS201, MGT602)..." />
+        <button class="ai-btn" id="generateBtn" onclick="generateSubjectWithAI()">✨ Generate 40 MCQs + 15 Short + 12 Long</button>
       </div>
     </div>
 
-    <!-- TOP NAVIGATION TABS -->
     <div class="top-tabs">
-      <button class="tab-btn active" onclick="switchMode('lectures', this)">📚 Lectures</button>
-      <button class="tab-btn" onclick="switchMode('allMcqs', this)">📝 All MCQs Practice</button>
-      <button class="tab-btn" onclick="switchMode('bookmarks', this)">🔖 Bookmarks (<span id="bmCount">0</span>)</button>
+      <button class="tab-btn active" id="topTab-lectures" onclick="switchMode('lectures')">📚 Lectures</button>
+      <button class="tab-btn" id="topTab-allMcqs" onclick="switchMode('allMcqs')">📝 All MCQs (3 per view)</button>
+      <button class="tab-btn" id="topTab-allShort" onclick="switchMode('allShort')">✍️ All Short Qs</button>
+      <button class="tab-btn" id="topTab-allLong" onclick="switchMode('allLong')">📖 All Long Qs</button>
+      <button class="tab-btn" id="topTab-bookmarks" onclick="switchMode('bookmarks')">🔖 Bookmarks (<span id="bmCount">0</span>)</button>
     </div>
 
-    <!-- HOME LECTURES GRID -->
     <div id="lecturesView">
       <div class="section-label" id="lectureCountLabel">Select a lecture to start practicing</div>
       <div class="lecture-grid" id="lectureGrid"></div>
     </div>
 
-    <!-- WORKSPACE VIEW -->
     <div id="workspaceView" class="workspace hidden">
       <div class="workspace-header">
         <div>
           <button class="back-btn" onclick="goHome()">← Back</button>
           <span id="currentLectureHeading" style="margin-left: 10px; font-weight: 700; font-size: 17px;"></span>
         </div>
-        <div class="sub-tabs" style="margin-bottom: 0;">
+        <div class="sub-tabs" style="margin-bottom: 0;" id="subTabsBar">
           <button class="tab-btn active" id="tab-mcqs" onclick="switchSubTab('mcqs')">MCQs</button>
           <button class="tab-btn" id="tab-short" onclick="switchSubTab('short')">Short Qs</button>
           <button class="tab-btn" id="tab-long" onclick="switchSubTab('long')">Long Qs</button>
@@ -404,207 +382,150 @@
 
   <script>
     // ==========================================
-    // DEFAULT DATA (OFFLINE BHI KAAM KAREGA)
+    // DEFAULT STARTER DATA (EXPANDABLE VIA AI)
     // ==========================================
     let LECTURES_DATA = [
       {
         id: 1,
         title: "Lecture 1",
-        topic: "Variables & Measurement Scales",
-        shortLecture: "Statistics deals with collecting, organizing, analyzing, and interpreting data. Variables are either Qualitative (categorical) or Quantitative (discrete/continuous). Measurement scales move from Nominal → Ordinal → Interval → Ratio.",
-        notes: "• Descriptive vs Inferential Statistics\n• Discrete variables = countable integers\n• Continuous variables = measurable values\n• Ratio scale has a true zero point",
+        topic: "Introduction, Variables & Measurement Scales",
+        shortLecture: "Statistics covers collecting, organizing, analyzing, and interpreting data. Know Population vs Sample, Qualitative vs Quantitative variables, and Nominal, Ordinal, Interval, Ratio scales.",
+        notes: "• Population = entire group | Sample = subset\n• Parameter = population value | Statistic = sample value\n• Discrete = counted integers | Continuous = measured values\n• Ratio scale has true zero; Interval has equal gaps without true zero",
         mcqs: [
-          {
-            q: "Which scale of measurement has a true zero point?",
-            options: ["Nominal", "Ordinal", "Interval", "Ratio"],
-            answer: 3,
-            concept: "Ratio scale has an absolute zero (complete absence of the quantity), such as weight or income.",
-            stepByStep: "Step 1: Check if categories have order (eliminates Nominal).\nStep 2: Check if intervals are equal (eliminates Ordinal).\nStep 3: Check if 0 means 'none' (Ratio has true zero; Interval does not).",
-            urdu: "Ratio scale mein 'true zero' hota hai, yani zero ka matlab hai ke cheez bilkul maujood nahi (jaise wazan ya aamdani)."
-          },
-          {
-            q: "Number of students in a class is an example of:",
-            options: ["Continuous variable", "Discrete variable", "Nominal variable", "Constant"],
-            answer: 1,
-            concept: "Students are counted in whole numbers (1, 2, 3...), so it is a discrete quantitative variable.",
-            stepByStep: "Step 1: Identify if the value is numerical → Yes (Quantitative).\nStep 2: Check if it is counted or measured → Counted in whole numbers → Discrete.",
-            urdu: "Class mein students ki tadad ginti (whole numbers) mein hoti hai, is liye yeh Discrete variable hai."
-          }
+          { q: "Which scale of measurement has a true zero point?", options: ["Nominal", "Ordinal", "Interval", "Ratio"], answer: 3, concept: "Ratio scale has an absolute zero representing complete absence of the quantity.", stepByStep: "Nominal → Ordinal → Interval → Ratio (true zero).", urdu: "Ratio scale mein true zero hota hai." },
+          { q: "Number of students in a class is an example of:", options: ["Continuous variable", "Discrete variable", "Nominal variable", "Qualitative variable"], answer: 1, concept: "Students are counted in whole numbers.", stepByStep: "Counted integers = Discrete.", urdu: "Students ki ginti whole numbers mein hoti hai." },
+          { q: "A numerical value calculated from a population is called a:", options: ["Statistic", "Parameter", "Sample", "Variable"], answer: 1, concept: "Population summary = Parameter.", stepByStep: "Population → Parameter; Sample → Statistic.", urdu: "Population ki summary value ko Parameter kehte hain." },
+          { q: "Eye color (Blue, Brown, Hazel) belongs to which scale?", options: ["Nominal", "Ordinal", "Interval", "Ratio"], answer: 0, concept: "Categories without order.", stepByStep: "Unordered categories = Nominal.", urdu: "Aankhon ke rang mein koi order nahi hota, is liye Nominal hai." },
+          { q: "Temperature in Celsius (°C) is on which scale?", options: ["Nominal", "Ordinal", "Interval", "Ratio"], answer: 2, concept: "Equal intervals with arbitrary zero.", stepByStep: "0°C does not mean no heat → Interval.", urdu: "0°C ka matlab heat ka khatam hona nahi hai." },
+          { q: "Ratings (Poor, Average, Good, Excellent) are:", options: ["Nominal", "Ordinal", "Interval", "Ratio"], answer: 1, concept: "Ordered categories with unequal gaps.", stepByStep: "Ranked categories = Ordinal.", urdu: "Ratings mein tarteeb hoti hai, is liye Ordinal hai." },
+          { q: "Height of a student in cm is a:", options: ["Discrete variable", "Continuous variable", "Nominal variable", "Constant"], answer: 1, concept: "Can take any value on a continuous scale.", stepByStep: "Measured value = Continuous.", urdu: "Height decimal mein bhi ho sakti hai, is liye Continuous hai." },
+          { q: "Using a sample to draw conclusions about a population is:", options: ["Descriptive statistics", "Inferential statistics", "Tabulation", "Sampling frame"], answer: 1, concept: "Inferential statistics generalizes from sample to population.", stepByStep: "Sample → Population conclusion = Inferential.", urdu: "Sample se population ka andaza lagana Inferential statistics hai." },
+          { q: "Which of the following is NOT a quantitative variable?", options: ["Age", "Weight", "Blood Group", "Salary"], answer: 2, concept: "Blood group (A, B, AB, O) is categorical/qualitative.", stepByStep: "Non-numerical category = Qualitative.", urdu: "Blood group numerical nahi hai is liye Qualitative hai." },
+          { q: "The entire collection of individuals or objects under study is called:", options: ["Sample", "Population", "Statistic", "Census"], answer: 1, concept: "Population is the complete set of items of interest.", stepByStep: "Total group = Population.", urdu: "Study ke tamam afraad ya cheezon ke majmuay ko Population kehte hain." }
         ],
         shortQs: [
-          {
-            q: "Differentiate between descriptive and inferential statistics.",
-            a: "Descriptive statistics summarizes and organizes sample/population data using tables, graphs, and averages. Inferential statistics uses sample data to make predictions or decisions about a larger population."
-          }
+          { q: "Differentiate between descriptive and inferential statistics.", a: "Descriptive summarizes data using tables, graphs, and averages; inferential makes predictions or tests hypotheses about a population using a sample." },
+          { q: "Distinguish between a parameter and a statistic.", a: "A parameter describes a population (e.g., μ, σ), whereas a statistic is calculated from a sample (e.g., x̄, s)." },
+          { q: "Differentiate between discrete and continuous variables with examples.", a: "Discrete variables take countable whole numbers (e.g., number of children); continuous variables take any value in an interval (e.g., height, weight)." },
+          { q: "Why is Celsius temperature on an interval scale rather than ratio?", a: "Because 0°C is arbitrary and does not mean absence of heat, so ratios like 20°C being twice as hot as 10°C are invalid." },
+          { q: "Define primary data and secondary data.", a: "Primary data is collected firsthand by the researcher for a specific purpose; secondary data is already collected and published by others." }
         ],
         longQs: [
-          {
-            q: "Explain the four scales of measurement with practical examples.",
-            a: "1. Nominal: Labels without order (e.g., gender, city).\n2. Ordinal: Ranked categories without equal gaps (e.g., grades A, B, C).\n3. Interval: Equal numerical intervals without true zero (e.g., Celsius temperature).\n4. Ratio: Equal intervals with true zero (e.g., height, age, marks)."
-          }
+          { q: "Explain the four scales of measurement (Nominal, Ordinal, Interval, Ratio) with two examples each.", a: "1. Nominal: Labels/categories without order (Gender, Blood group).\n2. Ordinal: Ordered categories without equal differences (Grades A/B/C, Satisfaction level).\n3. Interval: Equal numerical intervals with arbitrary zero (Celsius temperature, IQ score).\n4. Ratio: Equal intervals with true zero allowing meaningful ratios (Weight, Income)." },
+          { q: "Compare Population vs Sample and Census vs Sample Survey, highlighting advantages of sampling.", a: "Population includes every unit of interest, while a sample is a representative subset. A census examines the whole population, whereas a sample survey examines only the sample. Sampling saves time, reduces cost, allows destructive testing, and often yields higher accuracy." },
+          { q: "Classify variables into Qualitative and Quantitative (Discrete & Continuous) with detailed examples.", a: "Qualitative variables represent attributes (eye color, marital status). Quantitative variables represent numbers: Discrete variables are countable integers (number of cars, exam errors), while Continuous variables are measured on a continuum (time, distance, temperature)." }
         ]
       },
       {
         id: 2,
         title: "Lecture 2",
-        topic: "Frequency Distribution & Central Tendency",
-        shortLecture: "Raw data becomes meaningful when grouped into class intervals with frequencies. Mean, Median, and Mode summarize the center of a distribution.",
-        notes: "• Relative frequency = f / n\n• Sum of relative frequencies = 1\n• Class Midpoint = (Lower Limit + Upper Limit) / 2\n• Median is resistant to extreme outliers",
+        topic: "Frequency Distributions & Central Tendency",
+        shortLecture: "Grouped frequency distributions summarize large data into intervals. Mean, Median, and Mode measure the center.",
+        notes: "• Relative Frequency = f / n\n• Sum of Relative Frequencies = 1\n• Midpoint = (Lower + Upper) / 2\n• Median resists extreme outliers",
         mcqs: [
-          {
-            q: "If class limits are 10 and 20, what is the class midpoint?",
-            options: ["10", "15", "20", "30"],
-            answer: 1,
-            concept: "Class midpoint is the average of lower and upper class limits.",
-            stepByStep: "Step 1: Formula: Midpoint = (Lower Limit + Upper Limit) / 2\nStep 2: Substitute values: (10 + 20) / 2 = 30 / 2 = 15.",
-            urdu: "Class midpoint nikalne ke liye Lower Limit (10) aur Upper Limit (20) ko jama karke 2 par divide karte hain: (10+20)/2 = 15."
-          }
+          { q: "If class limits are 20 and 30, the class midpoint is:", options: ["20", "25", "30", "50"], answer: 1, concept: "Average of lower and upper class limits.", stepByStep: "(20 + 30) / 2 = 25.", urdu: "(20 + 30) / 2 = 25." },
+          { q: "Sum of relative frequencies across all classes equals:", options: ["0", "0.5", "1", "n"], answer: 2, concept: "Σ(f/n) = n/n = 1.", stepByStep: "Total relative frequency = 1.", urdu: "Relative frequencies ka sum hamesha 1 hota hai." },
+          { q: "Which average is least affected by extreme outliers?", options: ["Arithmetic Mean", "Median", "Midrange", "Range"], answer: 1, concept: "Median depends on middle position.", stepByStep: "Sort → Middle value.", urdu: "Extreme values se Median sab se kam mutasir hota hai." },
+          { q: "In a symmetric unimodal distribution, Mean, Median, Mode are:", options: ["Different", "Equal", "Zero", "Negative"], answer: 1, concept: "Symmetry aligns all three centers.", stepByStep: "Mean = Median = Mode.", urdu: "Symmetric distribution mein Mean, Median aur Mode barabar hote hain." },
+          { q: "If class boundaries are 10.5 and 20.5, class width is:", options: ["5", "10", "15", "31"], answer: 1, concept: "Upper boundary minus lower boundary.", stepByStep: "20.5 - 10.5 = 10.", urdu: "Class width = 20.5 - 10.5 = 10." },
+          { q: "Which measure works for nominal data?", options: ["Mean", "Median", "Mode", "None"], answer: 2, concept: "Mode finds most frequent category.", stepByStep: "Most frequent = Mode.", urdu: "Nominal data ke liye Mode istemal hota hai." },
+          { q: "The sum of deviations of observations from their arithmetic mean is always:", options: ["1", "0", "n", "Minimum"], answer: 1, concept: "Σ(x - x̄) = 0 is a fundamental property of the mean.", stepByStep: "Positive and negative deviations cancel out to 0.", urdu: "Mean se tamam values ke deviations ka majmua hamesha 0 hota hai." },
+          { q: "For positively skewed data, the relationship between Mean, Median, and Mode is:", options: ["Mean < Median < Mode", "Mean > Median > Mode", "Mean = Median = Mode", "Mode > Mean > Median"], answer: 1, concept: "Right tail pulls Mean highest, followed by Median, then Mode.", stepByStep: "Right-skewed → Mean > Median > Mode.", urdu: "Positively skewed data mein Mean sab se bara hota hai: Mean > Median > Mode." },
+          { q: "The 50th percentile of a dataset is always equal to the:", options: ["Mean", "Mode", "Median", "Variance"], answer: 2, concept: "50% of values lie below the median.", stepByStep: "P50 = Q2 = Median.", urdu: "50th percentile hamesha Median ke barabar hota hai." },
+          { q: "Cumulative frequency of the last class in a frequency distribution equals:", options: ["1", "0", "Total number of observations (n)", "Class width"], answer: 2, concept: "Running total reaches the total sample/population size n.", stepByStep: "Last cumulative frequency = Σf = n.", urdu: "Aakhri class ki cumulative frequency total observations (n) ke barabar hoti hai." }
         ],
         shortQs: [
-          {
-            q: "When is Median preferred over Arithmetic Mean?",
-            a: "Median is preferred when data is skewed or contains extreme outliers, because outliers heavily pull the Mean but barely affect the Median."
-          }
+          { q: "When is Median preferred over Arithmetic Mean?", a: "When data has extreme outliers or strong skewness (e.g., income data)." },
+          { q: "Define class midpoint and class width.", a: "Midpoint = (Lower Limit + Upper Limit)/2; Class width = Upper Boundary - Lower Boundary." },
+          { q: "State two mathematical properties of the Arithmetic Mean.", a: "1) Sum of deviations from the mean is zero: Σ(x - x̄) = 0.\n2) Sum of squared deviations from the mean is minimum." },
+          { q: "Define Mode and state when a distribution is bimodal.", a: "Mode is the most frequently occurring value. A distribution is bimodal if two values occur with the highest equal frequency." },
+          { q: "What is cumulative frequency and how is it calculated?", a: "Cumulative frequency is the sum of frequencies of a class and all preceding classes." }
         ],
         longQs: [
-          {
-            q: "Write the step-by-step procedure for constructing a grouped frequency distribution.",
-            a: "1. Find Range = Largest value - Smallest value.\n2. Decide number of classes (k).\n3. Compute Class Width (h ≈ Range / k).\n4. Define non-overlapping class limits.\n5. Tally each data point and write total frequencies."
-          }
+          { q: "Write step-by-step rules to construct a grouped frequency distribution with an example.", a: "1. Find Range = Max - Min.\n2. Choose number of classes k (typically 5–15).\n3. Compute Class Width h ≈ Range / k.\n4. Set non-overlapping class limits and boundaries.\n5. Tally values and record frequencies, relative frequencies, and cumulative frequencies." },
+          { q: "Compare Arithmetic Mean, Median, and Mode in terms of definition, merits, demerits, and suitability.", a: "Mean uses every observation and is algebraically tractable, but sensitive to outliers. Median is positional and resistant to outliers, ideal for skewed data, though ignores exact magnitudes. Mode is easiest to spot and works for qualitative data, but may not exist or be unique." },
+          { q: "Explain symmetrical, positively skewed, and negatively skewed distributions showing the positions of Mean, Median, and Mode.", a: "In a symmetrical distribution, Mean = Median = Mode. In a positively (right) skewed distribution, the long right tail pulls the Mean above the Median, giving Mean > Median > Mode. In a negatively (left) skewed distribution, the long left tail pulls the Mean down, giving Mean < Median < Mode." }
         ]
       }
     ];
 
     let activeLecture = null;
     let activeSubTab = "mcqs";
+    let isAllMode = false;
     let currentMcqIndex = 0;
+    let batchPageIndex = 0;
     let selectedAnswers = {};
-    let conceptVisible = false;
+    let openConcepts = {};
     let bookmarks = JSON.parse(localStorage.getItem("notesHubBookmarks") || "[]");
 
-    // Load saved API key if available
     document.getElementById("apiKeyInput").value = localStorage.getItem("geminiApiKey") || "";
     updateBookmarkCount();
 
-    function toggleApiBar() {
-      document.getElementById("apiBar").classList.toggle("hidden");
-    }
-
+    function toggleApiBar() { document.getElementById("apiBar").classList.toggle("hidden"); }
     function saveApiKey() {
-      const key = document.getElementById("apiKeyInput").value.trim();
-      localStorage.setItem("geminiApiKey", key);
-      alert("API Key saved locally in your browser!");
+      localStorage.setItem("geminiApiKey", document.getElementById("apiKeyInput").value.trim());
       document.getElementById("apiBar").classList.add("hidden");
+      alert("API Key saved!");
     }
-
-    function updateBookmarkCount() {
-      document.getElementById("bmCount").textContent = bookmarks.length;
-    }
+    function updateBookmarkCount() { document.getElementById("bmCount").textContent = bookmarks.length; }
 
     function toggleBookmark() {
       const label = activeLecture
-        ? `${document.getElementById("subjectTitle").textContent} — ${activeLecture.title} (${activeLecture.topic})`
+        ? `${document.getElementById("subjectTitle").textContent} — ${activeLecture.title}`
         : document.getElementById("subjectTitle").textContent;
-
       if (!bookmarks.includes(label)) {
         bookmarks.push(label);
         localStorage.setItem("notesHubBookmarks", JSON.stringify(bookmarks));
         updateBookmarkCount();
-        showDrawer("🔖 Bookmarked!", `Saved to your bookmarks:\n• ${label}`);
-      } else {
-        showDrawer("🔖 Already Bookmarked", `This item is already in your bookmarks:\n• ${label}`);
       }
+      showDrawer("🔖 Bookmarked", `Saved:\n• ${label}`);
     }
 
-    // ==========================================
-    // SMART TOOLBAR ACTIONS (Concept, Step-by-step, Urdu, Notes, Lecture, Ask, Listen)
-    // ==========================================
     async function runSmartTool(type) {
-      const currentMcq = activeLecture && activeLecture.mcqs[currentMcqIndex];
+      const list = activeLecture ? activeLecture.mcqs : [];
+      const currentMcq = list[isAllMode ? batchPageIndex * 3 : currentMcqIndex];
       const contextText = currentMcq
-        ? `Question: ${currentMcq.q}\nOptions: ${currentMcq.options.join(", ")}\nCorrect: ${currentMcq.options[currentMcq.answer]}`
+        ? `Question: ${currentMcq.q}\nCorrect: ${currentMcq.options[currentMcq.answer]}`
         : activeLecture
         ? `${activeLecture.title}: ${activeLecture.topic}`
         : document.getElementById("subjectTitle").textContent;
 
-      // Offline instant fallback if data already exists
-      if (type === "concept" && currentMcq?.concept) {
-        showDrawer("💡 Concept Explanation", currentMcq.concept);
-        return;
-      }
-      if (type === "step" && currentMcq?.stepByStep) {
-        showDrawer("∑ Step-by-Step Solution", currentMcq.stepByStep);
-        return;
-      }
-      if (type === "urdu" && currentMcq?.urdu) {
-        showDrawer("🌐 Urdu Explanation", currentMcq.urdu);
-        return;
-      }
-      if (type === "notes" && activeLecture?.notes) {
-        showDrawer(`📝 Quick Notes — ${activeLecture.title}`, activeLecture.notes);
-        return;
-      }
-      if (type === "lecture" && activeLecture?.shortLecture) {
-        showDrawer(`🎬 Short Lecture — ${activeLecture.title}`, activeLecture.shortLecture);
-        return;
-      }
+      if (type === "concept" && currentMcq?.concept) return showDrawer("💡 Concept", currentMcq.concept);
+      if (type === "step" && currentMcq?.stepByStep) return showDrawer("∑ Step-by-Step", currentMcq.stepByStep);
+      if (type === "urdu" && currentMcq?.urdu) return showDrawer("🌐 Urdu", currentMcq.urdu);
+      if (type === "notes" && activeLecture?.notes) return showDrawer("📝 Exam Notes", activeLecture.notes);
+      if (type === "lecture" && activeLecture?.shortLecture) return showDrawer("🎬 Short Lecture", activeLecture.shortLecture);
 
-      // If API Key is set, ask Gemini dynamically
       const apiKey = localStorage.getItem("geminiApiKey");
-      if (!apiKey) {
-        showDrawer(
-          "⚙️ AI Key Required for Custom Generation",
-          "Offline mode mein aap kisi bhi lecture ke MCQ par click karke Concept, Step-by-step, Urdu, Notes, aur Short Lecture dekh sakti hain.\n\nNaye topics par live AI response ke liye upar '⚙️ AI Key' par click karke apni free Google AI Studio key paste karein."
-        );
-        return;
-      }
+      if (!apiKey) return showDrawer("⚙️ AI Key Needed", "Custom AI generation ke liye upar '⚙️ AI Key' lagayein.");
 
-      const prompts = {
-        concept: `Explain the core concept clearly in 4-5 lines for a university student:\n${contextText}`,
-        step: `Provide a clear Step-by-Step breakdown/solution for:\n${contextText}`,
-        urdu: `Explain this topic/question in easy Roman Urdu + Urdu mix for a Pakistani university student:\n${contextText}`,
-        notes: `Create clean bullet-point exam revision notes for:\n${contextText}`,
-        lecture: `Give a short 1-minute lecture summary explaining:\n${contextText}`
-      };
-
-      showDrawer("⏳ Thinking...", "Generating response...");
-      const reply = await callGeminiText(apiKey, prompts[type]);
+      showDrawer("⏳ Thinking...", "Generating...");
+      const reply = await callGeminiText(apiKey, `Explain (${type}) clearly for a student:\n${contextText}`);
       showDrawer(`✨ ${type.toUpperCase()}`, reply);
     }
 
     function openAskBox() {
-      const drawer = document.getElementById("smartDrawer");
-      drawer.classList.remove("hidden");
-      document.getElementById("drawerTitle").textContent = "❓ Ask Your Study Assistant";
+      document.getElementById("smartDrawer").classList.remove("hidden");
+      document.getElementById("drawerTitle").textContent = "❓ Ask Study Assistant";
       document.getElementById("askInputRow").style.display = "flex";
-      document.getElementById("drawerContent").textContent = "Type any question about your current subject or lecture above.";
+      document.getElementById("drawerContent").textContent = "Apna sawaal likhein aur Ask AI par click karein.";
     }
 
     async function submitCustomAsk() {
       const q = document.getElementById("customAskInput").value.trim();
-      if (!q) return;
       const apiKey = localStorage.getItem("geminiApiKey");
-      if (!apiKey) {
-        document.getElementById("drawerContent").textContent = "Please add your Gemini API Key from '⚙️ AI Key' button first.";
-        return;
-      }
-      document.getElementById("drawerContent").textContent = "Generating answer...";
-      const subject = document.getElementById("subjectTitle").textContent;
-      const reply = await callGeminiText(apiKey, `Subject: ${subject}\nStudent Question: ${q}\nGive a clear, exam-focused answer.`);
+      if (!q || !apiKey) return;
+      document.getElementById("drawerContent").textContent = "Generating...";
+      const reply = await callGeminiText(apiKey, q);
       document.getElementById("drawerContent").textContent = reply;
     }
 
     function speakCurrentText() {
       const text = !document.getElementById("smartDrawer").classList.contains("hidden")
         ? document.getElementById("drawerContent").textContent
-        : activeLecture
-        ? `${activeLecture.title}. ${activeLecture.topic}. ${activeLecture.shortLecture || ""}`
         : document.getElementById("subjectTitle").textContent;
-
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = 1;
-      window.speechSynthesis.speak(utter);
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
     }
 
     function showDrawer(title, text) {
@@ -613,101 +534,96 @@
       document.getElementById("drawerTitle").textContent = title;
       document.getElementById("drawerContent").textContent = text;
     }
-
-    function closeDrawer() {
-      document.getElementById("smartDrawer").classList.add("hidden");
-      window.speechSynthesis.cancel();
-    }
+    function closeDrawer() { document.getElementById("smartDrawer").classList.add("hidden"); }
 
     // ==========================================
-    // AI SUBJECT SEARCH & AUTO-GENERATOR
+    // FULL EXAM QUOTA GENERATOR (40 MCQs, 15 Short, 12 Long)
     // ==========================================
     async function generateSubjectWithAI() {
       const topic = document.getElementById("aiTopicInput").value.trim();
-      if (!topic) {
-        alert("Pehle search bar mein koi subject ya topic likhein (jaise STA301 Probability).");
-        return;
-      }
-
       const apiKey = localStorage.getItem("geminiApiKey");
-      if (!apiKey) {
-        toggleApiBar();
-        alert("Live AI generation ke liye apni free Gemini API Key paste karke Save karein.");
-        return;
-      }
-
+      if (!topic || !apiKey) return alert("Topic aur AI Key dono zaroori hain.");
       const btn = document.getElementById("generateBtn");
-      btn.textContent = "⏳ Generating...";
+      btn.textContent = "⏳ Generating 40 MCQs + 15 Short + 12 Long...";
       btn.disabled = true;
 
-      const prompt = `
-Create a structured university study pack for "${topic}".
-Return ONLY valid JSON (no markdown backticks) in this exact schema:
-{
-  "subjectTitle": "${topic.toUpperCase()}",
-  "lectures": [
-    {
-      "id": 1,
-      "title": "Module 1",
-      "topic": "Core Fundamentals",
-      "shortLecture": "3-sentence summary",
-      "notes": "• Key point 1\\n• Key point 2\\n• Key point 3",
-      "mcqs": [
-        {
-          "q": "Question text?",
-          "options": ["Option A", "Option B", "Option C", "Option D"],
-          "answer": 0,
-          "concept": "Why Option A is right",
-          "stepByStep": "Step 1... Step 2...",
-          "urdu": "Simple Roman Urdu explanation"
-        }
-      ],
-      "shortQs": [{"q": "Short question?", "a": "Concise exam answer."}],
-      "longQs": [{"q": "Detailed question?", "a": "Comprehensive structured answer."}]
-    }
-  ]
-}
-Generate 3 modules/lectures, each with 3 MCQs, 2 Short Qs, and 1 Long Q.
-`;
+      const prompt = `Create a complete university exam preparation pack for "${topic}".
+      Exact target totals across 4 lectures/modules:
+      - Total 40 MCQs (10 MCQs per lecture)
+      - Total 15 Short Questions (3–4 per lecture)
+      - Total 12 Long Questions (3 per lecture)
+      Return ONLY valid JSON (no markdown):
+      {"subjectTitle":"${topic.toUpperCase()}","lectures":[{"id":1,"title":"Module 1","topic":"Core Concepts","shortLecture":"Summary","notes":"• Point 1\\n• Point 2","mcqs":[{"q":"Exam MCQ?","options":["A","B","C","D"],"answer":0,"concept":"Why","stepByStep":"Steps","urdu":"Urdu note"}],"shortQs":[{"q":"Short Q?","a":"Concise exam answer"}],"longQs":[{"q":"Long Q?","a":"Detailed structured answer"}]}]}`;
 
       try {
         const raw = await callGeminiText(apiKey, prompt);
-        const cleaned = raw.replace(/```json|```/g, "").trim();
-        const parsed = JSON.parse(cleaned);
-
+        const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
         document.getElementById("subjectTitle").textContent = parsed.subjectTitle || topic.toUpperCase();
         LECTURES_DATA = parsed.lectures;
         goHome();
-        renderLectures();
-      } catch (err) {
-        alert("AI generation error: " + err.message);
+      } catch (e) {
+        alert("Error: " + e.message);
       } finally {
-        btn.textContent = "✨ Generate with AI";
+        btn.textContent = "✨ Generate 40 MCQs + 15 Short + 12 Long";
         btn.disabled = false;
       }
     }
 
-    async function callGeminiText(apiKey, promptText) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: promptText }] }]
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || "API Request Failed");
-      return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response generated.";
+    async function appendMoreItemsWithAI(kind, count) {
+      if (!activeLecture || activeLecture.id === "all") return;
+      const apiKey = localStorage.getItem("geminiApiKey");
+      if (!apiKey) return alert("Pehle '⚙️ AI Key' mein apni Gemini API Key save karein.");
+
+      const subject = document.getElementById("subjectTitle").textContent;
+      const lecInfo = `${activeLecture.title}: ${activeLecture.topic}`;
+
+      let prompt = "";
+      if (kind === "mcqs") {
+        prompt = `Generate ${count} exam-important MCQs for "${subject}" - "${lecInfo}". Return ONLY valid JSON array: [{"q":"Question?","options":["A","B","C","D"],"answer":0,"concept":"Why","stepByStep":"Steps","urdu":"Urdu note"}]`;
+      } else if (kind === "short") {
+        prompt = `Generate ${count} exam-important Short Questions with concise answers for "${subject}" - "${lecInfo}". Return ONLY valid JSON array: [{"q":"Short question?","a":"Concise answer."}]`;
+      } else {
+        prompt = `Generate ${count} exam-important Long Questions with detailed structured answers for "${subject}" - "${lecInfo}". Return ONLY valid JSON array: [{"q":"Long question?","a":"Detailed answer."}]`;
+      }
+
+      showDrawer(`⏳ Generating +${count} ${kind.toUpperCase()}...`, "Please wait...");
+      try {
+        const raw = await callGeminiText(apiKey, prompt);
+        const more = JSON.parse(raw.replace(/```json|```/g, "").trim());
+        if (kind === "mcqs") activeLecture.mcqs.push(...more);
+        else if (kind === "short") activeLecture.shortQs.push(...more);
+        else activeLecture.longQs.push(...more);
+        closeDrawer();
+        renderSubTabContent();
+      } catch (e) {
+        showDrawer("❌ Error", e.message);
+      }
     }
 
-    // ==========================================
-    // RENDERING & NAVIGATION
-    // ==========================================
+    async function callGeminiText(apiKey, promptText) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || "API Error");
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    }
+
+    function setActiveTopTab(name) {
+      ["lectures", "allMcqs", "allShort", "allLong", "bookmarks"].forEach(t => {
+        document.getElementById(`topTab-${t}`).classList.toggle("active", t === name);
+      });
+    }
+
     function renderLectures() {
       const grid = document.getElementById("lectureGrid");
+      const totalM = LECTURES_DATA.reduce((s, l) => s + l.mcqs.length, 0);
+      const totalS = LECTURES_DATA.reduce((s, l) => s + l.shortQs.length, 0);
+      const totalL = LECTURES_DATA.reduce((s, l) => s + l.longQs.length, 0);
       document.getElementById("lectureCountLabel").textContent =
-        `Lectures 1 to ${LECTURES_DATA.length} — Click any card to study`;
+        `Total Bank: ${totalM} MCQs • ${totalS} Short Qs • ${totalL} Long Qs — Select a lecture`;
 
       grid.innerHTML = LECTURES_DATA.map(lec => `
         <div class="lecture-card" onclick="openLecture(${lec.id})">
@@ -722,62 +638,70 @@ Generate 3 modules/lectures, each with 3 MCQs, 2 Short Qs, and 1 Long Q.
     }
 
     function openLecture(id) {
+      isAllMode = false;
+      setActiveTopTab("lectures");
       activeLecture = LECTURES_DATA.find(l => l.id === id);
       activeSubTab = "mcqs";
       currentMcqIndex = 0;
       selectedAnswers = {};
-      conceptVisible = false;
+      openConcepts = {};
 
       document.getElementById("lecturesView").classList.add("hidden");
       document.getElementById("workspaceView").classList.remove("hidden");
+      document.getElementById("subTabsBar").classList.remove("hidden");
       document.getElementById("currentLectureHeading").textContent = `${activeLecture.title} — ${activeLecture.topic || ""}`;
       updateSubTabButtons();
       renderSubTabContent();
     }
 
     function goHome() {
+      closeDrawer();
+      setActiveTopTab("lectures");
       document.getElementById("workspaceView").classList.add("hidden");
       document.getElementById("lecturesView").classList.remove("hidden");
       renderLectures();
     }
 
-    function switchMode(mode, btn) {
-      document.querySelectorAll(".top-tabs .tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+    function switchMode(mode) {
+      closeDrawer();
+      setActiveTopTab(mode);
 
       if (mode === "lectures") {
         goHome();
       } else if (mode === "bookmarks") {
-        const list = bookmarks.length ? bookmarks.map((b, i) => `${i + 1}. ${b}`).join("\n") : "No bookmarks saved yet.";
-        showDrawer("🔖 Your Saved Bookmarks", list);
+        const list = bookmarks.length ? bookmarks.map((b, i) => `${i + 1}. ${b}`).join("\n") : "No bookmarks yet.";
+        showDrawer("🔖 Saved Bookmarks", list);
       } else {
-        const allMcqs = LECTURES_DATA.flatMap(l =>
-          l.mcqs.map((m, idx) => ({ ...m, tag: `${l.title} • Q${idx + 1}` }))
-        );
-        activeLecture = {
-          id: "all",
-          title: "All Lectures MCQs",
-          topic: `${allMcqs.length} Questions`,
-          mcqs: allMcqs,
-          shortQs: LECTURES_DATA.flatMap(l => l.shortQs),
-          longQs: LECTURES_DATA.flatMap(l => l.longQs)
-        };
-        activeSubTab = "mcqs";
-        currentMcqIndex = 0;
+        isAllMode = true;
+        batchPageIndex = 0;
         selectedAnswers = {};
-        conceptVisible = false;
+        openConcepts = {};
 
+        const allMcqs = LECTURES_DATA.flatMap(l => l.mcqs.map((m, idx) => ({ ...m, tag: `${l.title} • Q${idx + 1}` })));
+        const allShort = LECTURES_DATA.flatMap(l => l.shortQs.map(q => ({ ...q, q: `[${l.title}] ${q.q}` })));
+        const allLong = LECTURES_DATA.flatMap(l => l.longQs.map(q => ({ ...q, q: `[${l.title}] ${q.q}` })));
+
+        activeLecture = { id: "all", title: "Complete Bank", mcqs: allMcqs, shortQs: allShort, longQs: allLong };
         document.getElementById("lecturesView").classList.add("hidden");
         document.getElementById("workspaceView").classList.remove("hidden");
-        document.getElementById("currentLectureHeading").textContent = activeLecture.title;
-        updateSubTabButtons();
+        document.getElementById("subTabsBar").classList.add("hidden");
+
+        if (mode === "allMcqs") {
+          activeSubTab = "mcqs";
+          document.getElementById("currentLectureHeading").textContent = `All MCQs Practice (${allMcqs.length} Total • 3 per view)`;
+        } else if (mode === "allShort") {
+          activeSubTab = "short";
+          document.getElementById("currentLectureHeading").textContent = `All Short Questions (${allShort.length} Total)`;
+        } else if (mode === "allLong") {
+          activeSubTab = "long";
+          document.getElementById("currentLectureHeading").textContent = `All Long Questions (${allLong.length} Total)`;
+        }
         renderSubTabContent();
       }
     }
 
     function switchSubTab(tab) {
       activeSubTab = tab;
-      conceptVisible = false;
       updateSubTabButtons();
       renderSubTabContent();
     }
@@ -792,84 +716,148 @@ Generate 3 modules/lectures, each with 3 MCQs, 2 Short Qs, and 1 Long Q.
       if (activeSubTab === "mcqs") {
         document.getElementById("mcqArea").classList.remove("hidden");
         document.getElementById("qaArea").classList.add("hidden");
-        renderMcq();
+        if (isAllMode) renderBatchThreeMcqs();
+        else renderSingleLectureMcq();
       } else {
         document.getElementById("mcqArea").classList.add("hidden");
         document.getElementById("qaArea").classList.remove("hidden");
-        renderQa(activeSubTab === "short" ? activeLecture.shortQs : activeLecture.longQs,
-                 activeSubTab === "short" ? "Short Q" : "Long Q");
+        const isShort = activeSubTab === "short";
+        renderQa(isShort ? activeLecture.shortQs : activeLecture.longQs, isShort ? "Short Q" : "Long Q", isShort ? "short" : "long");
       }
     }
 
-    function renderMcq() {
+    function renderSingleLectureMcq() {
       const list = activeLecture.mcqs;
       const area = document.getElementById("mcqArea");
-      if (!list.length) {
-        area.innerHTML = `<p style="color:var(--muted);">No MCQs available.</p>`;
-        return;
-      }
+      if (!list.length) return (area.innerHTML = `<p style="color:var(--muted);">No MCQs added yet.</p>`);
 
       const item = list[currentMcqIndex];
       const chosen = selectedAnswers[currentMcqIndex];
       const labels = ["A", "B", "C", "D"];
 
       area.innerHTML = `
-        <div class="q-header-row">
-          <span>Question ${currentMcqIndex + 1} of ${list.length}</span>
-          <span>${item.tag || activeLecture.title}</span>
+        <div class="mcq-item-box">
+          <div class="q-header-row">
+            <span>Question ${currentMcqIndex + 1} of ${list.length}</span>
+            <span>${activeLecture.title}</span>
+          </div>
+          <div class="question-text">${item.q}</div>
+          <div class="options-list">
+            ${item.options.map((opt, idx) => {
+              let cls = "option-btn";
+              if (chosen !== undefined) {
+                if (idx === item.answer) cls += " correct";
+                else if (idx === chosen) cls += " wrong";
+              }
+              return `<button class="${cls}" onclick="pickSingleOption(${idx})"><strong>${labels[idx]}.</strong> ${opt}</button>`;
+            }).join("")}
+          </div>
+          <div class="concept-box ${openConcepts[currentMcqIndex] ? "show" : ""}">
+            <strong>Concept:</strong> ${item.concept}
+          </div>
+          <div class="action-row">
+            <button class="btn" onclick="toggleSingleConcept()">💡 Concept</button>
+            <button class="btn" onclick="prevSingleMcq()">← Previous</button>
+            <button class="btn btn-primary" onclick="nextSingleMcq()">Next →</button>
+            <button class="btn btn-ai-more" onclick="appendMoreItemsWithAI('mcqs', 20)">✨ +20 More MCQs (AI)</button>
+          </div>
         </div>
-        <div class="question-text">${item.q}</div>
-        <div class="options-list">
-          ${item.options.map((opt, idx) => {
-            let cls = "option-btn";
-            if (chosen !== undefined) {
-              if (idx === item.answer) cls += " correct";
-              else if (idx === chosen) cls += " wrong";
-            }
-            return `<button class="${cls}" onclick="pickOption(${idx})"><strong>${labels[idx]}.</strong> ${opt}</button>`;
-          }).join("")}
-        </div>
-
-        <div class="concept-box ${conceptVisible ? "show" : ""}">
-          <strong>Concept:</strong> ${item.concept}
-        </div>
-
-        <div class="action-row">
-          <button class="btn" onclick="toggleConcept()">💡 Concept</button>
-          <button class="btn" onclick="runSmartTool('step')">∑ Step-by-step</button>
-          <button class="btn" onclick="runSmartTool('urdu')">🌐 Urdu</button>
-          <button class="btn" onclick="prevMcq()">← Previous</button>
-          <button class="btn btn-primary" onclick="nextMcq()">Next →</button>
-        </div>
-
-        <div class="section-label">Question List</div>
+        <div class="section-label">Question List (${list.length} MCQs)</div>
         <div class="jump-list">
-          ${list.map((_, i) => `
-            <button class="jump-btn ${i === currentMcqIndex ? "active" : ""}" onclick="jumpMcq(${i})">${i + 1}</button>
+          ${list.map((_, i) => `<button class="jump-btn ${i === currentMcqIndex ? "active" : ""}" onclick="jumpSingleMcq(${i})">${i + 1}</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function pickSingleOption(idx) { selectedAnswers[currentMcqIndex] = idx; renderSingleLectureMcq(); }
+    function toggleSingleConcept() { openConcepts[currentMcqIndex] = !openConcepts[currentMcqIndex]; renderSingleLectureMcq(); }
+    function prevSingleMcq() { if (currentMcqIndex > 0) { currentMcqIndex--; renderSingleLectureMcq(); } }
+    function nextSingleMcq() { if (currentMcqIndex < activeLecture.mcqs.length - 1) { currentMcqIndex++; renderSingleLectureMcq(); } }
+    function jumpSingleMcq(i) { currentMcqIndex = i; renderSingleLectureMcq(); }
+
+    function renderBatchThreeMcqs() {
+      const list = activeLecture.mcqs;
+      const area = document.getElementById("mcqArea");
+      if (!list.length) return (area.innerHTML = `<p style="color:var(--muted);">No MCQs available.</p>`);
+
+      const perPage = 3;
+      const totalPages = Math.ceil(list.length / perPage);
+      const start = batchPageIndex * perPage;
+      const slice = list.slice(start, start + perPage);
+      const labels = ["A", "B", "C", "D"];
+
+      area.innerHTML = `
+        ${slice.map((item, offset) => {
+          const globalIdx = start + offset;
+          const chosen = selectedAnswers[globalIdx];
+          return `
+            <div class="mcq-item-box">
+              <div class="q-header-row">
+                <span>Question ${globalIdx + 1} of ${list.length}</span>
+                <span>${item.tag || ""}</span>
+              </div>
+              <div class="question-text">${item.q}</div>
+              <div class="options-list">
+                ${item.options.map((opt, idx) => {
+                  let cls = "option-btn";
+                  if (chosen !== undefined) {
+                    if (idx === item.answer) cls += " correct";
+                    else if (idx === chosen) cls += " wrong";
+                  }
+                  return `<button class="${cls}" onclick="pickBatchOption(${globalIdx}, ${idx})"><strong>${labels[idx]}.</strong> ${opt}</button>`;
+                }).join("")}
+              </div>
+              <div class="concept-box ${openConcepts[globalIdx] ? "show" : ""}">
+                <strong>Concept:</strong> ${item.concept}
+              </div>
+              <button class="btn" onclick="toggleBatchConcept(${globalIdx})">💡 Concept</button>
+            </div>
+          `;
+        }).join("")}
+
+        <div class="action-row" style="justify-content: space-between; align-items: center;">
+          <button class="btn" onclick="prevBatchPage()" ${batchPageIndex === 0 ? "disabled" : ""}>← Previous 3</button>
+          <span style="font-weight:600; color:var(--muted);">Set ${batchPageIndex + 1} of ${totalPages}</span>
+          <button class="btn btn-primary" onclick="nextBatchPage(${totalPages})" ${batchPageIndex >= totalPages - 1 ? "disabled" : ""}>Next 3 →</button>
+        </div>
+
+        <div class="section-label">Jump to Set (3 MCQs each)</div>
+        <div class="jump-list">
+          ${Array.from({ length: totalPages }, (_, p) => `
+            <button class="jump-btn ${p === batchPageIndex ? "active" : ""}" onclick="jumpBatchPage(${p})">Set ${p + 1}</button>
           `).join("")}
         </div>
       `;
     }
 
-    function pickOption(idx) { selectedAnswers[currentMcqIndex] = idx; renderMcq(); }
-    function toggleConcept() { conceptVisible = !conceptVisible; renderMcq(); }
-    function prevMcq() { if (currentMcqIndex > 0) { currentMcqIndex--; conceptVisible = false; renderMcq(); } }
-    function nextMcq() { if (currentMcqIndex < activeLecture.mcqs.length - 1) { currentMcqIndex++; conceptVisible = false; renderMcq(); } }
-    function jumpMcq(i) { currentMcqIndex = i; conceptVisible = false; renderMcq(); }
+    function pickBatchOption(globalIdx, optIdx) { selectedAnswers[globalIdx] = optIdx; renderBatchThreeMcqs(); }
+    function toggleBatchConcept(globalIdx) { openConcepts[globalIdx] = !openConcepts[globalIdx]; renderBatchThreeMcqs(); }
+    function prevBatchPage() { if (batchPageIndex > 0) { batchPageIndex--; renderBatchThreeMcqs(); window.scrollTo({ top: 0, behavior: "smooth" }); } }
+    function nextBatchPage(total) { if (batchPageIndex < total - 1) { batchPageIndex++; renderBatchThreeMcqs(); window.scrollTo({ top: 0, behavior: "smooth" }); } }
+    function jumpBatchPage(p) { batchPageIndex = p; renderBatchThreeMcqs(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
-    function renderQa(items, badgeText) {
+    function renderQa(items, badgeText, kind) {
       const area = document.getElementById("qaArea");
-      if (!items.length) {
-        area.innerHTML = `<p style="color:var(--muted);">No questions available.</p>`;
-        return;
-      }
-      area.innerHTML = items.map((item, idx) => `
-        <div class="qa-card">
-          <span class="qa-badge">${badgeText} #${idx + 1}</span>
-          <div class="qa-q">${item.q}</div>
-          <div class="qa-a">${item.a}</div>
-        </div>
-      `).join("");
+      const addMoreBtn = !isAllMode
+        ? `<div class="action-row">
+            <button class="btn btn-ai-more" onclick="appendMoreItemsWithAI('${kind}', ${kind === 'short' ? 10 : 8})">
+              ✨ +${kind === 'short' ? 10 : 8} More ${badgeText}s (AI)
+            </button>
+           </div>`
+        : "";
+
+      if (!items.length) return (area.innerHTML = `${addMoreBtn}<p style="color:var(--muted);">No questions added yet.</p>`);
+
+      area.innerHTML = `
+        ${addMoreBtn}
+        ${items.map((item, idx) => `
+          <div class="qa-card">
+            <span class="qa-badge">${badgeText} #${idx + 1}</span>
+            <div class="qa-q">${item.q}</div>
+            <div class="qa-a">${item.a}</div>
+          </div>
+        `).join("")}
+      `;
     }
 
     renderLectures();
